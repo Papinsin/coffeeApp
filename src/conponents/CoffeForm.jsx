@@ -2,7 +2,9 @@ import { useState } from 'react'
 import {coffeeOptions} from '../utils/index'
 import Modal from './Modal'
 import Authentification from './Authentification'
-
+import { useAuth } from '../context/AuthContext'
+import { db } from '../firebase'
+import { doc, setDoc } from 'firebase/firestore'
 
 export default function CoffeeForm(props){
 
@@ -10,17 +12,60 @@ export default function CoffeeForm(props){
     const [modal , setModal] = useState(false)
 
     const [showCoffeeTypes , setShowCoffeeTypes] = useState(false)
-    const [selectedCoffee , setSelectedCoffee] = useState("Latte")
+    const [selectedCoffee , setSelectedCoffee] = useState("")
     const [costState , setCostState] = useState(0)
     const [hour , setHour] = useState(0)
     const [min , setMin] = useState(0)
     
-    function submitData(){
-        console.log(selectedCoffee , costState , hour , min)
+    const {globalData , setGlobalData , globalUser} = useAuth()
+
+    async function submitData(){
+        console.log(JSON.stringify(selectedCoffee) , costState , hour , min)
         if (!isAuthenticated){
             setModal(true)
             return
         }
+
+        if(!selectedCoffee) return  //return if there is no selected coffee
+
+        try{
+                const newGlobalData = {
+                    ...(globalData || {})
+                }
+
+                const nowTime = Date.now()
+                const timeToSubstract = (hour * 60 * 60 * 1000) + (min * 60 * 1000)
+                const timeStamp  = nowTime - timeToSubstract 
+                
+                newGlobalData[timeStamp] = {
+                    name: selectedCoffee,
+                    cost: costState,
+                }
+                
+                setGlobalData(newGlobalData)
+
+                // persistt data in firebase
+                const userRef = doc(db, 'users' , globalUser.uid)
+                const response = await setDoc(userRef, {
+                    [timeStamp] : {
+                    name: selectedCoffee,
+                    cost: costState,
+                    }
+                }, {merge: true}
+            )
+                setSelectedCoffee('')
+                setCostState(0)
+                setHour(0)
+                setMin(0)
+
+                
+            }
+
+            catch(err){
+                console.log("error error error")
+                console.log(err)
+            }
+
     }
  
     return(
@@ -40,12 +85,11 @@ export default function CoffeeForm(props){
             {coffeeOptions.slice(0, 5).map((option , optionINX)=>{     
                 return(
                     <button key={optionINX} onClick={()=>{
-
+                        // console.log(selectedCoffee)
                         setSelectedCoffee(option)
                         setShowCoffeeTypes(false)
                     }} className={`button-card + ${selectedCoffee.name === option.name ? " coffee-button-selected" : `` }`}>
                         <h4>{option.name}</h4>
-                        <h4>{selectedCoffee.name === option.name ? `${option.name}` : "selected" }</h4>
                         <p>{option.caffeine}mg </p>
                     </button>
                 )

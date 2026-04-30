@@ -14,17 +14,18 @@ export default function Layout(props){
                 <h1 className="text-gradient flex">Coffee App</h1>
                 <p>For Coffee Insatiates </p>
             </div>
-            { globalUser ? (            
+            { !globalUser ? (            
              <button onClick={()=>{
+                console.log(globalUser)
                 setShowModel(true)
             }}>
                 <p>Sign up free <i className="fa-solid fa-mug-hot"></i> </p>
             </button>) :( <button onClick={()=>{
                 console.log("logging out")
+                setShowModel(false)
                 logOut()
-                setShowModel(true   )
             }}>
-                <p>Logout   <i class="fa-solid fa-arrow-right-from-bracket"></i> </p>
+                <p>Logout <i className="fa-solid fa-arrow-right-from-bracket"></i> </p>
             </button>)
             
         }

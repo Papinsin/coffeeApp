@@ -11,9 +11,8 @@ import { useAuth } from "./context/AuthContext"
 import { coffeeConsumptionHistory } from './utils'
 
 function App() {
-  const {globalUser } = useAuth()
-  let globalData = coffeeConsumptionHistory
-  console.log(coffeeConsumptionHistory)
+  const {globalUser , isLoading , globalData  } = useAuth()
+  // let globalData = coffeeConsumptionHistory
   const isAuthenticated = globalUser
   const isData = globalData && !!Object.keys(globalData || {}).length 
 
@@ -24,15 +23,20 @@ function App() {
     </>
   )
 
+  console.log(globalData)
+  console.log(!!isAuthenticated , isData , !!AuthentificationContent)
   return (
     <>
 
 
     <Layout>
       <Hero></Hero>
-      <CoffeeForm isAuthenticated={isAuthenticated}></CoffeeForm>
+      <CoffeeForm isAuthenticated={isAuthenticated} />
+      {(isAuthenticated && isLoading) && (
+        <p>Loading data...</p>
+      )}
       {(isAuthenticated && isData) && (AuthentificationContent)}
-    </Layout>
+    </Layout>   
 
     </>
 

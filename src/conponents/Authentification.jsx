@@ -35,25 +35,17 @@ export default function Authentification(props){
     }
 
     return(
-        <>
-            <h2 className="sign-up-text">{isRegistration ? "Sign up" : "Log in "}</h2>
-            <p>{ isRegistration ? "Already create your account" : "Log into your account" } </p>
-            <input type="text" placeholder="Email" value={email}  
-            onChange={(e)=>{setEmail(e.target.value)}}/>
-            <input type="password" name="password" id="" placeholder="****" value={password}
-            onChange={(e)=>{setPassword(e.target.value)}}/>
-
-            <button onClick={()=>{
-                handleAuthentification()
-                }}><p>{authentificating ? 'Authentification...' : 'Submit' }</p></button>
+                <>
+            <h2 className="sign-up-text">{isRegistration ? 'Sign Up' : 'Login'}</h2>
+            <p>{isRegistration ? 'Create an account!' : 'Sign in to your account!'}</p>
+            <input value={email} onChange={(e) => { setEmail(e.target.value) }} placeholder="Email" />
+            <input value={password} onChange={(e) => { setPassword(e.target.value) }} placeholder="********" type="password" />
+            <button onClick={handleAuthentification}><p>{authentificating ? 'Authenticating...' : 'Submit'}</p></button>
             <hr />
             <div className="register-content">
-                <p>{ isRegistration ? "Have an existing account ?" : "Want to create an account ?" }</p>
-                <button onClick={()=>{
-                    setIsRegistration((isRegistration) => !isRegistration)
-                }}><p>{isRegistration ? "Log in" : "Sign up"}</p></button>
+                <p>{isRegistration ? 'Already have an account?' : 'Don\'t have an account?'}</p>
+                <button onClick={() => { setIsRegistration(!isRegistration) }}><p>{isRegistration ? 'Sign in' : 'Sign up'}</p></button>
             </div>
-        
         </>
     )
 }
