@@ -20,14 +20,12 @@ export default function CoffeeForm(props){
     const {globalData , setGlobalData , globalUser} = useAuth()
 
     async function submitData(){
-        console.log(JSON.stringify(selectedCoffee) , costState , hour , min)
+        // console.log(JSON.stringify(selectedCoffee) , costState , hour , min)
         if (!isAuthenticated){
             setModal(true)
             return
         }
-
         if(!selectedCoffee) return  //return if there is no selected coffee
-
         try{
                 const newGlobalData = {
                     ...(globalData || {})
@@ -37,20 +35,19 @@ export default function CoffeeForm(props){
                 const timeToSubstract = (hour * 60 * 60 * 1000) + (min * 60 * 1000)
                 const timeStamp  = nowTime - timeToSubstract 
                 
-                newGlobalData[timeStamp] = {
-                    name: selectedCoffee,
+                const newData = {
+                    ...selectedCoffee,
                     cost: costState,
                 }
+
+                newGlobalData[timeStamp] = newData
                 
                 setGlobalData(newGlobalData)
 
                 // persistt data in firebase
                 const userRef = doc(db, 'users' , globalUser.uid)
                 const response = await setDoc(userRef, {
-                    [timeStamp] : {
-                    name: selectedCoffee,
-                    cost: costState,
-                    }
+                    [timeStamp] : newData
                 }, {merge: true}
             )
                 setSelectedCoffee('')
@@ -62,8 +59,8 @@ export default function CoffeeForm(props){
             }
 
             catch(err){
-                console.log("error error error")
-                console.log(err)
+                // console.log("error error error")
+                // console.log(err)
             }
 
     }

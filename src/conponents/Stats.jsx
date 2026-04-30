@@ -1,4 +1,7 @@
+import { useAuth } from "../context/AuthContext"
 import { calculateCoffeeStats, calculateCurrentCaffeineLevel, coffeeConsumptionHistory, getTopThreeCoffees, statusLevels } from "../utils"
+
+// console.log(coffeeConsumptionHistory)
 
 function StatCard(props){
     const {lg , title , children} = props 
@@ -11,7 +14,7 @@ function StatCard(props){
     )
 }
  
-function StatTable(){
+function StatTable({globalData}){
     return(
                     <table>
                         <thead>
@@ -22,16 +25,15 @@ function StatTable(){
                             </tr>
                         </thead>
                         <tbody>
-                            {getTopThreeCoffees(coffeeConsumptionHistory).map(
+                            {getTopThreeCoffees(globalData).map(
                                 (coffee , coffeeIndex)=>{
+                                    // console.log(globalData)
                                 return(
-                                    <>
                                     <tr key={coffeeIndex}>
                                         <td>{coffee.coffeeName}</td>
                                         <td>{coffee.count}</td>
                                         <td>{coffee.percentage}</td>
                                     </tr>
-                                    </>
                                 )
                             })}
                         </tbody>
@@ -40,9 +42,11 @@ function StatTable(){
 }
 
 export default function Stats(){
-    const stats = calculateCoffeeStats(coffeeConsumptionHistory)
-    console.log(stats)
-    const coffeineLevel = calculateCurrentCaffeineLevel(coffeeConsumptionHistory)
+    const {globalData} = useAuth()
+
+    const stats = calculateCoffeeStats(globalData)
+    // console.log(stats)
+    const coffeineLevel = calculateCurrentCaffeineLevel(globalData)
     const warnignLvl = coffeineLevel < statusLevels.low.maxLevel ? "low" :
     coffeineLevel < statusLevels.moderate.maxLevel ? "modereate" : "high"
 
@@ -73,7 +77,7 @@ export default function Stats(){
                 <StatCard title='Total Cost'>
                     <p>$ <span className="stat-text">{stats.total_cost }</span>mg</p>
                 </StatCard>
-                <StatTable>
+                <StatTable globalData={globalData}>
 
                 </StatTable>
             </div>

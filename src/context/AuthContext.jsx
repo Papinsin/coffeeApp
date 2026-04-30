@@ -30,7 +30,7 @@ export function AuthProvider(props){
     function logOut(){
         setGlobalUser(null)
         setGlobalData(null)
-        console.log("log out func finished")
+        // console.log("log out func finished")
         return signOut(auth)
     }
     //  everything that we pass here becomes globally available
@@ -38,10 +38,10 @@ export function AuthProvider(props){
 
     useEffect(()=>{
         const unsubscribe = onAuthStateChanged(auth, async(user)=>{
-        console.log("current user ", user)
+        // console.log("current user ", user)
 
             if(!user){
-                console.log("no user")
+                // console.log("no user")
                 return
             }
 
@@ -55,13 +55,13 @@ export function AuthProvider(props){
                     firebaseData  = docSnap.data()
                     console.log('Found user Data', firebaseData)
                 }
-                console.log(firebaseData)
                 setGlobalUser(user)
                 setGlobalData(firebaseData)
+                console.log(firebaseData)
 
             } catch(err){
-                console.log("error in fetching ")
-                console.log(err)
+                // console.log("error in fetching ")
+                // console.log(err)
             }
             finally{
                 setIsLoading(false)

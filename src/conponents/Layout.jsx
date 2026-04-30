@@ -16,12 +16,12 @@ export default function Layout(props){
             </div>
             { !globalUser ? (            
              <button onClick={()=>{
-                console.log(globalUser)
+                // console.log(globalUser)
                 setShowModel(true)
             }}>
                 <p>Sign up free <i className="fa-solid fa-mug-hot"></i> </p>
             </button>) :( <button onClick={()=>{
-                console.log("logging out")
+                // console.log("logging out")
                 setShowModel(false)
                 logOut()
             }}>

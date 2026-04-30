@@ -23,8 +23,8 @@ function App() {
     </>
   )
 
-  console.log(globalData)
-  console.log(!!isAuthenticated , isData , !!AuthentificationContent)
+  // console.log(globalData)
+  // console.log(!!isAuthenticated , isData , !!AuthentificationContent)
   return (
     <>
 

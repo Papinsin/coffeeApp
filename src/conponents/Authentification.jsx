@@ -11,7 +11,7 @@ export default function Authentification(props){
     const {signUp , logIn} = useAuth()
     async function handleAuthentification(params) {
         if(!email || !email.includes('@') || !password || password.length < 6 || authentificating ) {
-            console.log("fail")
+            // console.log("fail")
             return
         }
 
@@ -25,7 +25,7 @@ export default function Authentification(props){
             }
             handleClosingModal()
         } catch (err){
-            console.log(err)
+            // console.log(err)
         }
         finally{
             setAuthentificating(false)
