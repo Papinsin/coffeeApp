@@ -12,7 +12,7 @@ export default function CoffeeForm(props){
     const [modal , setModal] = useState(false)
 
     const [showCoffeeTypes , setShowCoffeeTypes] = useState(false)
-    const [selectedCoffee , setSelectedCoffee] = useState("")
+    const [selectedCoffee , setSelectedCoffee] = useState('')
     const [costState , setCostState] = useState(0)
     const [hour , setHour] = useState(0)
     const [min , setMin] = useState(0)
@@ -94,7 +94,7 @@ export default function CoffeeForm(props){
             })}
             <button onClick={()=>{
                 setShowCoffeeTypes(true)
-                setSelectedCoffee(false)
+                // setSelectedCoffee(false)
 
             }} className={`button-card ${showCoffeeTypes ? ' coffee-button-selected' : ' window' }`}>
                 <h4>Other</h4>
@@ -102,12 +102,16 @@ export default function CoffeeForm(props){
             </button>
             </div>
             { showCoffeeTypes && (<select onChange={(e)=>{
-                setSelectedCoffee(e.target.value)
+                // setSelectedCoffee(`${e.target.value}`)
+                // console.log(selectedCoffee)
             }} id="coffee-list" name="coffee-list">
                 <option value={null}>Select Option</option>
                 {coffeeOptions.map((option , optionINX)=>{
                     return(
-                        <option value={option.name} key={optionINX}>
+                        <option value={option.name} key={optionINX} onClick={(e)=>{
+                            setSelectedCoffee(option)
+                            console.log(option)
+                            }}>
                             {option.name} ({option.caffeine}mg)
                         </option>
                     )

@@ -1,6 +1,8 @@
+import { useAuth } from "../context/AuthContext";
 import { calculateCoffeeStats, calculateCurrentCaffeineLevel, coffeeConsumptionHistory, getCaffeineAmount, timeSinceConsumption } from "../utils";
 
 export default function History(){
+    const {globalData} = useAuth()
     return(
         <>
         <div className="section-header">
@@ -9,9 +11,9 @@ export default function History(){
         </div>
         <p><i>Hower for more information!</i></p>
         <div className="coffee-history">
-            {Object.keys(coffeeConsumptionHistory).sort((a , b)=>  b - a ).map((UtcTime , coffeeIndex)=>{
+            {Object.keys(globalData).sort((a , b)=>  b - a ).map((UtcTime , coffeeIndex)=>{
 
-                const coffee = coffeeConsumptionHistory[UtcTime]
+                const coffee = globalData[UtcTime]
                 const timeSinceConsumptionData = timeSinceConsumption(UtcTime)
                 const originalAmount =  getCaffeineAmount(coffee.name)
                 const remainingAmount = calculateCurrentCaffeineLevel({

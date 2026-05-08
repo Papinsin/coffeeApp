@@ -1,7 +1,7 @@
 import { useAuth } from "../context/AuthContext"
 import { calculateCoffeeStats, calculateCurrentCaffeineLevel, coffeeConsumptionHistory, getTopThreeCoffees, statusLevels } from "../utils"
 
-// console.log(coffeeConsumptionHistory)
+
 
 function StatCard(props){
     const {lg , title , children} = props 
@@ -16,6 +16,10 @@ function StatCard(props){
  
 function StatTable({globalData}){
     return(
+        <div >
+            <br />
+                <h2 style={{textAlign:"center"}} >Your last 3 drinks</h2>
+                <br />
                     <table>
                         <thead>
                             <tr>
@@ -27,9 +31,10 @@ function StatTable({globalData}){
                         <tbody>
                             {getTopThreeCoffees(globalData).map(
                                 (coffee , coffeeIndex)=>{
-                                    // console.log(globalData)
-                                return(
-                                    <tr key={coffeeIndex}>
+                                    console.log(globalData)
+                                    
+                                    return(
+                                        <tr key={coffeeIndex}>
                                         <td>{coffee.coffeeName}</td>
                                         <td>{coffee.count}</td>
                                         <td>{coffee.percentage}</td>
@@ -38,6 +43,7 @@ function StatTable({globalData}){
                             })}
                         </tbody>
                     </table>
+        </div>
     )
 }
 
@@ -48,7 +54,7 @@ export default function Stats(){
     // console.log(stats)
     const coffeineLevel = calculateCurrentCaffeineLevel(globalData)
     const warnignLvl = coffeineLevel < statusLevels.low.maxLevel ? "low" :
-    coffeineLevel < statusLevels.moderate.maxLevel ? "modereate" : "high"
+    coffeineLevel < statusLevels.moderate.maxLevel ? "moderate" : "high"
 
     return(
         <>
@@ -60,8 +66,7 @@ export default function Stats(){
                 <StatCard lg title='Active Caffeine Level'>
                     <div className="status">
                         <p><span className="stat-text">{coffeineLevel}</span>mg</p>
-                        <h5 style={{color: statusLevels[warnignLvl].color,
-                        background:statusLevels[warnignLvl].background}}>Low</h5>
+                        <h5 style={{ color: statusLevels[warnignLvl].color, background: statusLevels[warnignLvl].background }}>{warnignLvl  }</h5>
                         <p>{statusLevels[warnignLvl].description}</p>
                     </div>
                 </StatCard>
